@@ -10,14 +10,14 @@ It is made for projects that several people work on together, such as group assi
 
 | Last updated | GitHub&nbsp;ID | Summary |
 | --- | :---: | --- |
-| 2026-12-23<br>14:05&nbsp;(UTC+8) | Member B | Add fire alarm; Fix door |
-| 2026-12-23<br>13:40&nbsp;(UTC+8) | Member A | [feature/cat] Cat runs away from fire |
-| 2026-12-23<br>12:10&nbsp;(UTC+8) | Member B | Merged PR #5: Add the briefing room |
+| 2026-12-23<br>14:05&nbsp;(UTC+8) | Member B | Add login page; Fix typo |
+| 2026-12-23<br>13:40&nbsp;(UTC+8) | Member A | [feature/search] Add search box |
+| 2026-12-23<br>12:10&nbsp;(UTC+8) | Member B | Merged PR #5: Add dark mode |
 
 From top to bottom, this means:
 
 1. Member B pushed two commits straight to main.
-2. Member A pushed to the `feature/cat` branch.
+2. Member A pushed to the `feature/search` branch.
 3. Member B merged PR #5 on the GitHub website.
 
 ## Installation
@@ -67,9 +67,9 @@ How the Summary is written:
 
 | Situation | What it shows |
 | --- | --- |
-| Push to main | `Add fire alarm; Fix door` |
-| Push to another branch | Starts with the branch name, for example `[feature/cat] Cat runs away from fire` |
-| PR merged on the website | One line only, for example `Merged PR #5: Add the briefing room` |
+| Push to main | `Add login page; Fix typo` |
+| Push to another branch | Starts with the branch name, for example `[feature/search] Add search box` |
+| PR merged on the website | One line only, for example `Merged PR #5: Add dark mode` |
 
 ## What is and is not recorded
 
