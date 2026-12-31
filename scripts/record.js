@@ -7,6 +7,9 @@ const START = '<!-- upload-recorder:start -->';
 const END = '<!-- upload-recorder:end -->';
 const HEADER = '| Last updated | GitHub&nbsp;ID | Summary |\n| --- | :---: | --- |';
 const TAG = '[upload-recorder]';
+// Rows that no longer fit in the README move to this file, next to the README.
+const HISTORY = 'UPLOAD_HISTORY.md';
+const OLDER = `Older records: [${HISTORY}](${HISTORY})`;
 
 /** "2026-12-23<br>14:05&nbsp;(UTC+8)" in the given time zone: the date, then the time on a second line. */
 function formatTime(date, timeZone = 'Asia/Taipei', label = 'UTC+8') {
@@ -25,9 +28,23 @@ function cell(text, max = 300) {
   return t;
 }
 
+const AUTO_MERGE = /^Merge (branch|remote-tracking branch|commit) /;
+const firstLine = c => String(c.message || '').split('\n')[0].trim();
+
+/** Names of the branches that were merged in, from git's own merge messages: "Merge branch 'x'" or
+ *  "Merge remote-tracking branch 'origin/x'". Merging the default branch into itself is only a pull. */
+function mergedBranches(commits, defaultBranch) {
+  const names = commits.map(firstLine).map(t => {
+    const m = t.match(/^Merge (remote-tracking )?branch '([^']+)'/);
+    return m && (m[1] ? m[2].replace(/^[^/]+\//, '') : m[2]);
+  });
+  return [...new Set(names)].filter(n => n && n !== defaultBranch);
+}
+
 /** The commit titles of this push, without automatic merge messages and bot records.
  *  A merged pull request is one line ("Merged PR #5: title"): its commits were recorded when they
- *  were pushed to their branch. Commits by other people that came in with a merge are left out too. */
+ *  were pushed to their branch. A branch merged on someone's own computer is one line as well
+ *  ("Merged branch feature/search"). Commits by other people that came in with a merge are left out too. */
 function summarize(commits, branch, defaultBranch, pusher) {
   const titles = [];
   let list = (commits || []).filter(c => !String(c.message || '').includes(TAG));
@@ -35,9 +52,15 @@ function summarize(commits, branch, defaultBranch, pusher) {
   // Only the newest commit tells whether this push is a PR merge. Older PR merges in the list just
   // came along (for example when main was merged into a work branch) and were recorded before.
   const head = list[list.length - 1];
-  if (head && isPrMerge(head)) list = [head];
+  const prMerge = head && isPrMerge(head) && head.distinct !== false;
+  if (prMerge) list = [head];
   else list = list.filter(c => !isPrMerge(c));
-  if (pusher && !(head && isPrMerge(head))) {
+  // GitHub marks commits that were pushed before (to any branch) with distinct: false.
+  // They have their own row already.
+  const known = list.filter(c => c.distinct === false);
+  list = list.filter(c => c.distinct !== false);
+  const merged = branch === defaultBranch && known.length > 0 ? mergedBranches(list, defaultBranch) : [];
+  if (pusher && !prMerge) {
     const mine = list.filter(c => [c.author && c.author.username, c.committer && c.committer.username].includes(pusher));
     if (mine.length > 0) list = mine;
   }
@@ -57,8 +80,14 @@ function summarize(commits, branch, defaultBranch, pusher) {
       titles.push(`Merged PR #${squash[2]}: ${squash[1]}`);
       continue;
     }
-    if (/^Merge (branch|remote-tracking branch|commit) /.test(first)) continue;
+    if (AUTO_MERGE.test(first)) continue;
     if (first.trim()) titles.push(first.trim());
+  }
+  titles.push(...merged.map(b => `Merged branch ${b}`));
+  // A merge without its own commit (fast-forward) does not tell the branch name: show what came in.
+  if (titles.length === 0 && branch === defaultBranch) {
+    const old = known.map(firstLine).filter(t => t && !AUTO_MERGE.test(t));
+    if (old.length > 0) titles.push(`Merged: ${old.join('; ')}`);
   }
   if (titles.length === 0) return null;
   const prefix = branch && branch !== defaultBranch ? `[${branch}] ` : '';
@@ -75,19 +104,37 @@ function findTable(text) {
   return end ? [a, a + end.index] : null;
 }
 
-/** README text with the new row on top of the table (at most maxRows rows). */
+/** The record rows in a piece of text, without the table header. */
+function readRows(text) {
+  return text.split(/\r?\n/)
+    .filter(l => l.startsWith('| ') && !l.startsWith('| Last updated') && !/^\| :?---/.test(l))
+    // Rows from the first version had the date and time on one line.
+    .map(l => l.replace(/^\| (\d{4}-\d\d-\d\d) (\d\d:\d\d) \(/, '| $1<br>$2&nbsp;('));
+}
+
+/** README text with the new row on top of the table, and the rows that no longer fit (newest first). */
 function addRow(readme, row, maxRows) {
   let text = readme || '';
   const limit = Math.max(1, maxRows);
   if (!findTable(text)) {
-    text = text.replace(/\s*$/, '') + `\n\n## Upload records (latest ${limit})\n\n${START}\n${END}\n`;
+    text = text.replace(/\s*$/, '') + `\n\n## Latest ${limit} upload records\n\n${START}\n${END}\n`;
   }
   const [a, b] = findTable(text);
-  const old = text.slice(a, b).split(/\r?\n/)
-    .filter(l => l.startsWith('| ') && !l.startsWith('| Last updated') && !/^\| :?---/.test(l))
-    // Rows from the first version had the date and time on one line.
-    .map(l => l.replace(/^\| (\d{4}-\d\d-\d\d) (\d\d:\d\d) \(/, '| $1<br>$2&nbsp;('));
-  const rows = [row, ...old].slice(0, limit);
+  const rows = [row, ...readRows(text.slice(a, b))];
+  const removed = rows.slice(limit);
+  const link = removed.length > 0 || text.slice(a, b).includes(OLDER) ? `\n${OLDER}\n` : '';
+  return {
+    text: text.slice(0, a) + '\n' + HEADER + '\n' + rows.slice(0, limit).join('\n') + '\n' + link + text.slice(b),
+    removed,
+  };
+}
+
+/** History file text with the rows that were removed from the README on top. Nothing is ever dropped here. */
+function addHistory(history, removed) {
+  let text = history || '# Older upload records\n\nRecords that no longer fit in the README, newest first.\n';
+  if (!findTable(text)) text = text.replace(/\s*$/, '') + `\n\n${START}\n${END}\n`;
+  const [a, b] = findTable(text);
+  const rows = [...removed, ...readRows(text.slice(a, b))];
   return text.slice(0, a) + '\n' + HEADER + '\n' + rows.join('\n') + '\n' + text.slice(b);
 }
 
@@ -110,24 +157,43 @@ async function record({ github, context, core, options = {} }) {
   const row = `| ${formatTime(new Date(), timeZone, tzLabel)} | [${cell(pusher)}](https://github.com/${encodeURIComponent(pusher)}) | ${summary} |`;
   const { owner, repo } = context.repo;
 
-  // Someone else may write the README at the same moment: read, change, write, and retry on a conflict.
-  for (let attempt = 1; attempt <= 10; attempt++) {
-    let sha, readme = '';
+  const historyPath = readmePath.replace(/[^/]*$/, HISTORY);
+  const readFile = async (path, ref) => {
     try {
-      const res = await github.rest.repos.getContent({ owner, repo, path: readmePath, ref: defaultBranch });
-      sha = res.data.sha;
-      readme = Buffer.from(res.data.content, 'base64').toString('utf8');
+      const { data } = await github.rest.repos.getContent({ owner, repo, path, ref });
+      // Files over 1 MB come without their content.
+      const content = data.content || data.size === 0 ? data.content
+        : (await github.rest.git.getBlob({ owner, repo, file_sha: data.sha })).data.content;
+      return Buffer.from(content, 'base64').toString('utf8');
     } catch (e) {
-      if (e.status !== 404) throw e;   // no README yet: make one
+      if (e.status !== 404) throw e;
+      return '';   // no such file yet: make one
     }
-    const updated = addRow(readme, row, maxRows);
+  };
+
+  // The README and the history file change in one commit, so a row can never be in neither of them.
+  // Someone else may write at the same moment: read, change, write, and retry on a conflict.
+  for (let attempt = 1; attempt <= 10; attempt++) {
     try {
-      await github.rest.repos.createOrUpdateFileContents({
-        owner, repo, path: readmePath, branch: defaultBranch, sha,
-        message: `docs: upload record by ${pusher} ${TAG} [skip ci]`,
-        content: Buffer.from(updated, 'utf8').toString('base64'),
+      const ref = `heads/${defaultBranch}`;
+      const head = (await github.rest.git.getRef({ owner, repo, ref })).data.object.sha;
+      const { text, removed } = addRow(await readFile(readmePath, head), row, maxRows);
+      const files = { [readmePath]: text };
+      if (removed.length > 0) files[historyPath] = addHistory(await readFile(historyPath, head), removed);
+
+      const base = (await github.rest.git.getCommit({ owner, repo, commit_sha: head })).data.tree.sha;
+      const tree = await github.rest.git.createTree({
+        owner, repo, base_tree: base,
+        tree: Object.entries(files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content })),
       });
+      const commit = await github.rest.git.createCommit({
+        owner, repo, tree: tree.data.sha, parents: [head],
+        message: `docs: upload record by ${pusher} ${TAG} [skip ci]`,
+      });
+      // force: false makes GitHub refuse this when the branch has moved on in the meantime.
+      await github.rest.git.updateRef({ owner, repo, ref, sha: commit.data.sha, force: false });
       core.info(`Recorded: ${row}`);
+      if (removed.length > 0) core.info(`Moved ${removed.length} older record(s) to ${historyPath}`);
       return;
     } catch (e) {
       if ((e.status === 409 || e.status === 422) && attempt < 10) {
@@ -143,4 +209,5 @@ module.exports = record;
 module.exports.formatTime = formatTime;
 module.exports.summarize = summarize;
 module.exports.addRow = addRow;
+module.exports.addHistory = addHistory;
 module.exports.cell = cell;

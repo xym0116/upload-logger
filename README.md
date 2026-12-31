@@ -1,12 +1,14 @@
 # upload-recorder
 
-Every time someone pushes, this tool adds a row to a table at the bottom of your README: **when it happened, who pushed, and what they uploaded**.
+**An automatic upload log for GitHub repositories.**
 
-It is made for projects that several people work on together, such as group assignments. It runs on GitHub Actions, so there is nothing to install. You only add one file to your project.
+Every time someone pushes to your GitHub repository, upload-recorder adds a row to a table at the bottom of its README: **when it happened, who pushed, and what they uploaded**.
+
+It is made for teams that share a repository, such as group assignments: open the README and you can see everyone's uploads. It runs on GitHub Actions, so there is nothing to install. You only add one file to your repository.
 
 ## Example
 
-> ⚠️ This is made-up sample data, **not real records**. This project's real records are at the [bottom of this page](#upload-records-latest-50).
+> ⚠️ This is made-up sample data, **not real records**. This project's real records are at the [bottom of this page](#latest-50-upload-records).
 
 | Last updated | GitHub&nbsp;ID | Summary |
 | --- | :---: | --- |
@@ -51,7 +53,7 @@ From top to bottom:
 | --- | --- |
 | **Last updated** | When the record was written, usually within a minute of the push. Taiwan time by default. |
 | **GitHub ID** | Who pushed. This may not be the person who wrote the commits. For a merged PR, it is the person who merged it. |
-| **Summary** | The titles of the commits in the push, separated by semicolons. Branches other than main start with `[branch name]`. A PR merged on the website is one line: `Merged PR #n: title`. |
+| **Summary** | The titles of the commits in the push, separated by semicolons. Branches other than main start with `[branch name]`. A PR merged on the website is one line: `Merged PR #n: title`. A branch merged on your own computer is one line too: `Merged branch name`. |
 
 ## What is and is not recorded
 
@@ -62,9 +64,12 @@ From top to bottom:
 - Pushes by bots
 - Deleted branches, and new branches without new commits
 - Pushes that only contain automatic merge messages, such as `Merge branch 'main' into ...`
+- Commits that were already recorded on another branch
 - Other people's commits that came in with a merge
 
-Records from all branches go into one table, in the README on main (or your default branch, if it has another name). The newest record is at the top, and only the latest 50 are kept.
+Records from all branches go into one table, in the README on main (or your default branch, if it has another name). The newest record is at the top.
+
+The table shows the latest 50 records. Older ones are not deleted: they move to `UPLOAD_HISTORY.md`, next to the README, and a link to it appears below the table.
 
 ## Settings
 
@@ -80,7 +85,7 @@ jobs:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `max-rows` | `50` | How many records to keep. If the table already exists, change the number in its title yourself. |
+| `max-rows` | `50` | How many records the table shows. If the table already exists, change the number in its title yourself. |
 | `readme-path` | `README.md` | Which file the table is written to |
 | `time-zone` | `Asia/Taipei` | Which time zone to use |
 | `time-zone-label` | `UTC+8` | The text in brackets after the time. Change it together with `time-zone`. |
@@ -112,15 +117,16 @@ Delete `.github/workflows/upload-recorder.yml` from every branch. The existing t
 ## Known limitations
 
 - **Rebase and merge:** the record lists each commit title instead of `Merged PR #n`.
-- **Merging on your own computer:** if you merge a branch locally and push it, your commits that were already recorded may be listed again.
+- **Merging without a merge commit:** if you merge a branch on your own computer and git only fast-forwards, the branch name is unknown. The record shows `Merged:` and the commit titles instead.
+- **Rewritten commits:** if you rebase or amend commits that were already pushed and force-push them, they are recorded again.
 - **Long summaries:** a Summary over 300 characters is cut off and ends with `…`.
 - **Old branches:** they are not recorded until you merge main into them.
 - **`[skip ci]`:** if the latest commit message contains it, GitHub does not run the workflow, so nothing is recorded.
 - **Protected main:** if direct writes to main are not allowed, the bot may be unable to write records (not tested yet).
 
-Not tested on GitHub yet: the 50-record limit, skipping bots, and Squash and merge.
+Not tested on GitHub yet: moving old records to `UPLOAD_HISTORY.md`, skipping bots, Squash and merge, and branches merged on your own computer.
 
-## Upload records (latest 50)
+## Latest 50 upload records
 
 <!-- upload-recorder:start -->
 | Last updated | GitHub&nbsp;ID | Summary |
