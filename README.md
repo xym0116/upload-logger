@@ -125,6 +125,7 @@ Not tested on GitHub yet: the 50-record limit, skipping bots, and Squash and mer
 <!-- upload-recorder:start -->
 | Last updated | GitHub&nbsp;ID | Summary |
 | --- | :---: | --- |
+| 2027-01-01<br>00:53&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Simplify the README and add the MIT license |
 | 2027-01-01<br>00:48&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Use general examples in the README |
 | 2027-01-01<br>00:45&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Rename the account column to GitHub ID |
 | 2027-01-01<br>00:43&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Shorten the account column title |
