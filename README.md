@@ -361,5 +361,6 @@ permissions:
 <!-- upload-recorder:start -->
 | Last updated | GitHub account | Summary |
 | --- | --- | --- |
+| 2027-01-01 00:04 (UTC+8) | [xym0116](https://github.com/xym0116) | Put both languages in one README |
 | 2027-01-01 00:00 (UTC+8) | [xym0116](https://github.com/xym0116) | Add upload recorder |
 <!-- upload-recorder:end -->
