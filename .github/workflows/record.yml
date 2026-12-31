@@ -36,14 +36,14 @@ jobs:
       contents: write
     steps:
       - name: Get the recorder script
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: xym0116/upload-recorder
           ref: v1
           path: .upload-recorder
           persist-credentials: false
       - name: Add a row to the README
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           MAX_ROWS: ${{ inputs.max-rows }}
           README_PATH: ${{ inputs.readme-path }}
