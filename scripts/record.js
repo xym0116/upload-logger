@@ -1,11 +1,11 @@
 // upload-recorder: adds one row to the table at the bottom of README.md for every push.
-// Columns: Last updated (Taiwan time) | :octocat: ID (GitHub account) | Summary (the commit titles).
+// Columns: Last updated (Taiwan time) | GitHub ID (who pushed) | Summary (the commit titles).
 // Pushes to any branch are recorded, but the README is only written on the default branch,
 // so work branches never get extra commits from this bot.
 
 const START = '<!-- upload-recorder:start -->';
 const END = '<!-- upload-recorder:end -->';
-const HEADER = '| Last updated | :octocat:&nbsp;ID | Summary |\n| --- | :---: | --- |';
+const HEADER = '| Last updated | GitHub&nbsp;ID | Summary |\n| --- | :---: | --- |';
 const TAG = '[upload-recorder]';
 
 /** "2026-12-23<br>14:05&nbsp;(UTC+8)" in the given time zone: the date, then the time on a second line. */

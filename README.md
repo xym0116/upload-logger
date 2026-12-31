@@ -8,7 +8,7 @@ It is made for projects that several people work on together, such as group assi
 
 > ⚠️ This is made-up sample data, **not real records**. The real records are at the [bottom of this page](#upload-records).
 
-| Last updated | :octocat:&nbsp;ID | Summary |
+| Last updated | GitHub&nbsp;ID | Summary |
 | --- | :---: | --- |
 | 2026-12-23<br>14:05&nbsp;(UTC+8) | Member B | Add fire alarm; Fix door |
 | 2026-12-23<br>13:40&nbsp;(UTC+8) | Member A | [feature/cat] Cat runs away from fire |
@@ -60,7 +60,7 @@ You do not need to create the table yourself. If the README has no table, one is
 | Column | Content |
 | --- | --- |
 | **Last updated** | When the record was written, in Taiwan time by default. The date is on the first line and the time is on the second. This is usually a few seconds to a minute after the push. |
-| **:octocat:&nbsp;ID** | The GitHub account of the person who pushed, who may not be the person who wrote the commits. For a PR merged on the website, it is the person who merged it. |
+| **GitHub ID** | The GitHub account of the person who pushed, who may not be the person who wrote the commits. For a PR merged on the website, it is the person who merged it. |
 | **Summary** | The commit titles (the first line of each message) in this push, separated by semicolons. |
 
 How the Summary is written:
