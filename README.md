@@ -178,6 +178,7 @@ These features are written but have not been tested on GitHub yet: keeping only 
 <!-- upload-recorder:start -->
 | Last updated | GitHub account | Summary |
 | --- | --- | --- |
+| 2027-01-01 00:20 (UTC+8) | [xym0116](https://github.com/xym0116) | Update GitHub actions to newer versions |
 | 2027-01-01 00:09 (UTC+8) | [xym0116](https://github.com/xym0116) | Make the README English only |
 | 2027-01-01 00:04 (UTC+8) | [xym0116](https://github.com/xym0116) | Put both languages in one README |
 | 2027-01-01 00:00 (UTC+8) | [xym0116](https://github.com/xym0116) | Add upload recorder |
