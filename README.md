@@ -12,15 +12,15 @@ It is made for teams that share a repository, such as group assignments: open th
 
 | Last updated | GitHub&nbsp;ID | Summary |
 | --- | :---: | --- |
-| 2026-12-23<br>14:05&nbsp;(UTC+8) | Member B | Add login page; Fix typo |
-| 2026-12-23<br>13:40&nbsp;(UTC+8) | Member A | [feature/search] Add search box |
-| 2026-12-23<br>12:10&nbsp;(UTC+8) | Member B | Merged PR #5: Add dark mode |
+| 2026-12-23<br>14:05&nbsp;(UTC+8) | Account B | Add login page; Fix typo |
+| 2026-12-23<br>13:40&nbsp;(UTC+8) | Account A | [feature/search] Add search box |
+| 2026-12-23<br>12:10&nbsp;(UTC+8) | Account B | Merged PR #5: Add dark mode |
 
 From top to bottom:
 
-1. Member B pushed two commits to main.
-2. Member A pushed one commit to the `feature/search` branch.
-3. Member B merged PR #5 on the GitHub website.
+1. Account B pushed two commits to main.
+2. Account A pushed one commit to the `feature/search` branch.
+3. Account B merged PR #5 on the GitHub website.
 
 ## Installation
 
