@@ -78,15 +78,16 @@ function findTable(text) {
 /** README text with the new row on top of the table (at most maxRows rows). */
 function addRow(readme, row, maxRows) {
   let text = readme || '';
+  const limit = Math.max(1, maxRows);
   if (!findTable(text)) {
-    text = text.replace(/\s*$/, '') + `\n\n## Upload records\n\n${START}\n${END}\n`;
+    text = text.replace(/\s*$/, '') + `\n\n## Upload records (latest ${limit})\n\n${START}\n${END}\n`;
   }
   const [a, b] = findTable(text);
   const old = text.slice(a, b).split(/\r?\n/)
     .filter(l => l.startsWith('| ') && !l.startsWith('| Last updated') && !/^\| :?---/.test(l))
     // Rows from the first version had the date and time on one line.
     .map(l => l.replace(/^\| (\d{4}-\d\d-\d\d) (\d\d:\d\d) \(/, '| $1<br>$2&nbsp;('));
-  const rows = [row, ...old].slice(0, Math.max(1, maxRows));
+  const rows = [row, ...old].slice(0, limit);
   return text.slice(0, a) + '\n' + HEADER + '\n' + rows.join('\n') + '\n' + text.slice(b);
 }
 
