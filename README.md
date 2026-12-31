@@ -9,10 +9,10 @@ It is made for projects that several people work on together, such as group assi
 > ⚠️ This is made-up sample data, **not real records**. The real records are at the [bottom of this page](#upload-records).
 
 | Last updated | GitHub account | Summary |
-| --- | --- | --- |
-| 2026-12-23 14:05 (UTC+8) | Member B | Add fire alarm; Fix door |
-| 2026-12-23 13:40 (UTC+8) | Member A | [feature/cat] Cat runs away from fire |
-| 2026-12-23 12:10 (UTC+8) | Member B | Merged PR #5: Add the briefing room |
+| --- | :---: | --- |
+| 2026-12-23<br>14:05&nbsp;(UTC+8) | Member B | Add fire alarm; Fix door |
+| 2026-12-23<br>13:40&nbsp;(UTC+8) | Member A | [feature/cat] Cat runs away from fire |
+| 2026-12-23<br>12:10&nbsp;(UTC+8) | Member B | Merged PR #5: Add the briefing room |
 
 From top to bottom, this means:
 
@@ -59,7 +59,7 @@ You do not need to create the table yourself. If the README has no table, one is
 
 | Column | Content |
 | --- | --- |
-| **Last updated** | When the record was written, in Taiwan time by default, for example `2026-12-23 14:05 (UTC+8)`. This is usually a few seconds to a minute after the push. |
+| **Last updated** | When the record was written, in Taiwan time by default. The date is on the first line and the time is on the second. This is usually a few seconds to a minute after the push. |
 | **GitHub account** | The person who pushed, who may not be the person who wrote the commits. For a PR merged on the website, it is the person who merged it. |
 | **Summary** | The commit titles (the first line of each message) in this push, separated by semicolons. |
 

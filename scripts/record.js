@@ -5,17 +5,17 @@
 
 const START = '<!-- upload-recorder:start -->';
 const END = '<!-- upload-recorder:end -->';
-const HEADER = '| Last updated | GitHub account | Summary |\n| --- | --- | --- |';
+const HEADER = '| Last updated | GitHub account | Summary |\n| --- | :---: | --- |';
 const TAG = '[upload-recorder]';
 
-/** "2026-12-23 14:05 (UTC+8)" in the given time zone. */
+/** "2026-12-23<br>14:05&nbsp;(UTC+8)" in the given time zone: the date, then the time on a second line. */
 function formatTime(date, timeZone = 'Asia/Taipei', label = 'UTC+8') {
   const p = Object.fromEntries(
     new Intl.DateTimeFormat('en-GB', {
       timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
       hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
     }).formatToParts(date).map(x => [x.type, x.value]));
-  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} (${label})`;
+  return `${p.year}-${p.month}-${p.day}<br>${p.hour}:${p.minute}&nbsp;(${label})`;
 }
 
 /** Text that is safe inside one Markdown table cell. */
@@ -83,7 +83,9 @@ function addRow(readme, row, maxRows) {
   }
   const [a, b] = findTable(text);
   const old = text.slice(a, b).split(/\r?\n/)
-    .filter(l => l.startsWith('| ') && !l.startsWith('| Last updated') && !l.startsWith('| ---'));
+    .filter(l => l.startsWith('| ') && !l.startsWith('| Last updated') && !/^\| :?---/.test(l))
+    // Rows from the first version had the date and time on one line.
+    .map(l => l.replace(/^\| (\d{4}-\d\d-\d\d) (\d\d:\d\d) \(/, '| $1<br>$2&nbsp;('));
   const rows = [row, ...old].slice(0, Math.max(1, maxRows));
   return text.slice(0, a) + '\n' + HEADER + '\n' + rows.join('\n') + '\n' + text.slice(b);
 }
