@@ -163,7 +163,7 @@ Delete `.github/workflows/upload-recorder.yml` from every branch. The existing t
 - **Protected main**: if direct writes to main are not allowed, the bot may be unable to write records (not tested yet).
 - **A commit may be recorded twice**: if you merge a branch on your own computer and push it, instead of merging a PR on the website, your own commits that were already recorded may be listed again.
 
-These features are written but have not been tested on GitHub yet: keeping only 50 records, skipping bots, Squash and merge, and use in other projects.
+These features are written but have not been tested on GitHub yet: keeping only 50 records, skipping bots, and Squash and merge.
 
 ## Files
 
