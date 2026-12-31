@@ -1,8 +1,8 @@
-# upload-recorder
+# upload-logger
 
 **An automatic upload log for GitHub repositories.**
 
-Every time someone pushes to your GitHub repository, upload-recorder adds a row to a table at the bottom of its README: **when it happened, who pushed, and what they uploaded**.
+Every time someone pushes to your GitHub repository, upload-logger adds a row to a table at the bottom of its README: **when it happened, who pushed, and what they uploaded**.
 
 It is made for teams that share a repository, such as group assignments: open the README and you can see everyone's uploads. It runs on GitHub Actions, so there is nothing to install. You only add one file to your repository.
 
@@ -26,7 +26,7 @@ From top to bottom:
 
 1. Check that your project page on GitHub has an **Actions** tab. If it does not, go to **Settings → Actions → General**, choose **Allow all actions and reusable workflows**, and save.
 
-2. On the **main branch**, create the file `.github/workflows/upload-recorder.yml` with this content:
+2. On the **main branch**, create the file `.github/workflows/upload-logger.yml` with this content:
 
    ```yaml
    name: Record uploads
@@ -40,7 +40,7 @@ From top to bottom:
 
    jobs:
      record:
-       uses: xym0116/upload-recorder/.github/workflows/record.yml@v1
+       uses: xym0116/upload-logger/.github/workflows/record.yml@v1
    ```
 
 3. Commit and push it to main. After about a minute, the table appears at the bottom of your README with this push as the first record. You do not need to create the table yourself.
@@ -78,7 +78,7 @@ The defaults work without any settings. To change something, add `with:` at the 
 ```yaml
 jobs:
   record:
-    uses: xym0116/upload-recorder/.github/workflows/record.yml@v1
+    uses: xym0116/upload-logger/.github/workflows/record.yml@v1
     with:
       max-rows: 100
 ```
@@ -95,7 +95,7 @@ jobs:
 **There is no new record. What should I check?**
 Open the **Actions** tab and look for "Record uploads":
 
-- **No run:** the branch you pushed does not contain `.github/workflows/upload-recorder.yml`, or the commit message contains `[skip ci]`.
+- **No run:** the branch you pushed does not contain `.github/workflows/upload-logger.yml`, or the commit message contains `[skip ci]`.
 - **Green tick:** the push is one of the [cases that are not recorded](#what-is-and-is-not-recorded). Open the run to see the reason.
 - **Red cross:** open the run and read the error. For a permission error (403), check that the file still contains `permissions: contents: write`, and that main is not protected.
 
@@ -103,7 +103,7 @@ Open the **Actions** tab and look for "Record uploads":
 The bot adds one each time it writes a record. Pull before you start working, or your push to main may be rejected.
 
 **Can I move or edit the table?**
-Yes. Edit or delete any row by hand, but keep each record on one line. The bot only changes the text between `<!-- upload-recorder:start -->` and `<!-- upload-recorder:end -->`, which you can see when you edit the README. To move the table, move both markers with it, and keep each one alone on its own line.
+Yes. Edit or delete any row by hand, but keep each record on one line. The bot only changes the text between `<!-- upload-logger:start -->` and `<!-- upload-logger:end -->`, which you can see when you edit the README. To move the table, move both markers with it, and keep each one alone on its own line.
 
 **Does it work in private projects?**
 Yes. Runs in private projects use your GitHub Actions minutes.
@@ -112,7 +112,7 @@ Yes. Runs in private projects use your GitHub Actions minutes.
 Only when they are merged. Pushes inside a fork are not recorded in the original project.
 
 **How do I turn it off?**
-Delete `.github/workflows/upload-recorder.yml` from every branch. The existing table stays until you delete it.
+Delete `.github/workflows/upload-logger.yml` from every branch. The existing table stays until you delete it.
 
 ## Known limitations
 
@@ -124,7 +124,7 @@ Delete `.github/workflows/upload-recorder.yml` from every branch. The existing t
 - **`[skip ci]`:** if the latest commit message contains it, GitHub does not run the workflow, so nothing is recorded.
 - **Protected main:** if direct writes to main are not allowed, the bot may be unable to write records (not tested yet).
 
-Not tested on GitHub yet: moving old records to `UPLOAD_HISTORY.md`, skipping bots, Squash and merge, and branches merged on your own computer.
+Not tested on GitHub yet: moving old records to `UPLOAD_HISTORY.md`, skipping bots, and Squash and merge.
 
 ## Latest 50 upload records
 

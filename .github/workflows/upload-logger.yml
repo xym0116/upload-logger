@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   record:
-    uses: xym0116/upload-recorder/.github/workflows/record.yml@v1
+    uses: xym0116/upload-logger/.github/workflows/record.yml@v1

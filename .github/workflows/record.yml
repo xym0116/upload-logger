@@ -1,5 +1,5 @@
 # Reusable workflow: call it from another repository (see README.md).
-name: Upload recorder
+name: Upload logger
 
 on:
   workflow_call:
@@ -35,12 +35,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Get the recorder script
+      - name: Get the logger script
         uses: actions/checkout@v7
         with:
-          repository: xym0116/upload-recorder
+          repository: xym0116/upload-logger
           ref: v1
-          path: .upload-recorder
+          path: .upload-logger
           persist-credentials: false
       - name: Add a row to the README
         uses: actions/github-script@v9
@@ -51,7 +51,7 @@ jobs:
           TIME_ZONE_LABEL: ${{ inputs.time-zone-label }}
         with:
           script: |
-            const record = require(`${process.env.GITHUB_WORKSPACE}/.upload-recorder/scripts/record.js`);
+            const record = require(`${process.env.GITHUB_WORKSPACE}/.upload-logger/scripts/record.js`);
             await record({ github, context, core, options: {
               maxRows: process.env.MAX_ROWS,
               readmePath: process.env.README_PATH,

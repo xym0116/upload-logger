@@ -1,12 +1,16 @@
-// upload-recorder: adds one row to the table at the bottom of README.md for every push.
+// upload-logger: adds one row to the table at the bottom of README.md for every push.
 // Columns: Last updated (Taiwan time) | GitHub ID (who pushed) | Summary (the commit titles).
 // Pushes to any branch are recorded, but the README is only written on the default branch,
 // so work branches never get extra commits from this bot.
 
-const START = '<!-- upload-recorder:start -->';
-const END = '<!-- upload-recorder:end -->';
+const START = '<!-- upload-logger:start -->';
+const END = '<!-- upload-logger:end -->';
 const HEADER = '| Last updated | GitHub&nbsp;ID | Summary |\n| --- | :---: | --- |';
-const TAG = '[upload-recorder]';
+const TAG = '[upload-logger]';
+// This tool was called upload-recorder before. Tables and bot commits from that time still count.
+const OLD_TAG = '[upload-recorder]';
+const OLD_MARKERS = /^<!-- upload-recorder:(start|end) -->(?=[ \t]*\r?$)/gm;
+const isBotRecord = c => [TAG, OLD_TAG].some(tag => String(c.message || '').includes(tag));
 // Rows that no longer fit in the README move to this file, next to the README.
 const HISTORY = 'UPLOAD_HISTORY.md';
 const OLDER = `Older records: [${HISTORY}](${HISTORY})`;
@@ -47,7 +51,7 @@ function mergedBranches(commits, defaultBranch) {
  *  ("Merged branch feature/search"). Commits by other people that came in with a merge are left out too. */
 function summarize(commits, branch, defaultBranch, pusher) {
   const titles = [];
-  let list = (commits || []).filter(c => !String(c.message || '').includes(TAG));
+  let list = (commits || []).filter(c => !isBotRecord(c));
   const isPrMerge = c => /^Merge pull request #\d+/.test(String(c.message || ''));
   // Only the newest commit tells whether this push is a PR merge. Older PR merges in the list just
   // came along (for example when main was merged into a work branch) and were recorded before.
@@ -66,7 +70,6 @@ function summarize(commits, branch, defaultBranch, pusher) {
   }
   for (const c of list) {
     const msg = String(c.message || '');
-    if (msg.includes(TAG)) continue;
     const [first, ...rest] = msg.split('\n');
     const pr = first.match(/^Merge pull request #(\d+)/);
     if (pr) {
@@ -114,7 +117,7 @@ function readRows(text) {
 
 /** README text with the new row on top of the table, and the rows that no longer fit (newest first). */
 function addRow(readme, row, maxRows) {
-  let text = readme || '';
+  let text = (readme || '').replace(OLD_MARKERS, '<!-- upload-logger:$1 -->');
   const limit = Math.max(1, maxRows);
   if (!findTable(text)) {
     text = text.replace(/\s*$/, '') + `\n\n## Latest ${limit} upload records\n\n${START}\n${END}\n`;
@@ -131,7 +134,8 @@ function addRow(readme, row, maxRows) {
 
 /** History file text with the rows that were removed from the README on top. Nothing is ever dropped here. */
 function addHistory(history, removed) {
-  let text = history || '# Older upload records\n\nRecords that no longer fit in the README, newest first.\n';
+  let text = (history || '# Older upload records\n\nRecords that no longer fit in the README, newest first.\n')
+    .replace(OLD_MARKERS, '<!-- upload-logger:$1 -->');
   if (!findTable(text)) text = text.replace(/\s*$/, '') + `\n\n${START}\n${END}\n`;
   const [a, b] = findTable(text);
   const rows = [...removed, ...readRows(text.slice(a, b))];
