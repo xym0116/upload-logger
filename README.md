@@ -128,9 +128,10 @@ Not tested on GitHub yet: moving old records to `UPLOAD_HISTORY.md`, skipping bo
 
 ## Latest 50 upload records
 
-<!-- upload-recorder:start -->
+<!-- upload-logger:start -->
 | Last updated | GitHub&nbsp;ID | Summary |
 | --- | :---: | --- |
+| 2027-01-01<br>01:22&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Rename the project to upload-logger |
 | 2027-01-01<br>01:09&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Merged branch test/merge |
 | 2027-01-01<br>01:07&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | [test/merge] Use account names in the example |
 | 2027-01-01<br>01:03&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Keep older records and stop recording merged commits twice |
@@ -144,4 +145,4 @@ Not tested on GitHub yet: moving old records to `UPLOAD_HISTORY.md`, skipping bo
 | 2027-01-01<br>00:09&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Make the README English only |
 | 2027-01-01<br>00:04&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Put both languages in one README |
 | 2027-01-01<br>00:00&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Add upload recorder |
-<!-- upload-recorder:end -->
+<!-- upload-logger:end -->
