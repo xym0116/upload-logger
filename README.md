@@ -131,6 +131,7 @@ Not tested on GitHub yet: moving old records to `UPLOAD_HISTORY.md`, skipping bo
 <!-- upload-recorder:start -->
 | Last updated | GitHub&nbsp;ID | Summary |
 | --- | :---: | --- |
+| 2027-01-01<br>01:03&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Keep older records and stop recording merged commits twice |
 | 2027-01-01<br>00:53&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Simplify the README and add the MIT license |
 | 2027-01-01<br>00:48&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Use general examples in the README |
 | 2027-01-01<br>00:45&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Rename the account column to GitHub ID |
