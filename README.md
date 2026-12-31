@@ -131,6 +131,7 @@ Not tested on GitHub yet: moving old records to `UPLOAD_HISTORY.md`, skipping bo
 <!-- upload-recorder:start -->
 | Last updated | GitHub&nbsp;ID | Summary |
 | --- | :---: | --- |
+| 2027-01-01<br>01:09&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Merged branch test/merge |
 | 2027-01-01<br>01:07&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | [test/merge] Use account names in the example |
 | 2027-01-01<br>01:03&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Keep older records and stop recording merged commits twice |
 | 2027-01-01<br>00:53&nbsp;(UTC+8) | [xym0116](https://github.com/xym0116) | Simplify the README and add the MIT license |
